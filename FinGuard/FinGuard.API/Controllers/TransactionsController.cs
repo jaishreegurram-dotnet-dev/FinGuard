@@ -1,6 +1,7 @@
 ﻿using FinGuard.API.Models;
 using FinGuard.Core.Entities;
 using Microsoft.AspNetCore.Mvc;
+using System.Collections.Concurrent;
 
 namespace FinGuard.API.Controllers
 {
@@ -8,6 +9,8 @@ namespace FinGuard.API.Controllers
     [Route("api/[controller]")]
     public class TransactionsController : ControllerBase
     {
+        private static readonly ConcurrentDictionary<Guid, Transaction> Transactions = new();
+
         [HttpGet("health")]
         public IActionResult Health()
         {
@@ -36,6 +39,20 @@ namespace FinGuard.API.Controllers
             {
                 return BadRequest(new {message = ex.Message});
             }
+        }
+
+        [HttpGet("id:guid")]
+        public IActionResult GetTransactionById(Guid id)
+        {
+            if (!Transactions.TryGetValue(id, out var transaction))
+            {
+                return NotFound(new
+                {
+                    message = "Transaction not found"
+                });
+            }
+
+            return Ok(transaction);
         }
     }
 }
