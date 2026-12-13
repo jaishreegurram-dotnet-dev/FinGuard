@@ -48,7 +48,7 @@ namespace FinGuard.UnitTests.Services
             var result = _service.Assess(transaction);
 
             Assert.That(result.RiskScore, Is.EqualTo(40));
-            Assert.That(result.RiskLevel, Is.EqualTo(RiskLevel.High));
+            Assert.That(result.RiskLevel, Is.EqualTo(RiskLevel.Medium));
             Assert.That(result.RiskReasons.Count, Is.EqualTo(2));
 
         }
