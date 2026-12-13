@@ -28,7 +28,7 @@ namespace FinGuard.Core.Entities
                 throw new ArgumentNullException("Account Number is required");
 
             if (amount <= 0)
-                throw new ArgumentNullException("Amount is required");
+                throw new ArgumentException("Amount is required");
 
             if (String.IsNullOrEmpty(currency))
                 throw new ArgumentNullException("Currency is required");
