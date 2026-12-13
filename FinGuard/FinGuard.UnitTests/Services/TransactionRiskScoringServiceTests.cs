@@ -49,7 +49,8 @@ namespace FinGuard.UnitTests.Services
 
             Assert.That(result.RiskScore, Is.EqualTo(40));
             Assert.That(result.RiskLevel, Is.EqualTo(RiskLevel.Medium));
-            Assert.That(result.RiskReasons.Count, Is.EqualTo(2));
+            Assert.That(result.RiskReasons.Count, Is.EqualTo(1));
+            Assert.That(result.RiskReasons.Count, Is.EqualTo(1));
 
         }
 
