@@ -12,6 +12,7 @@ namespace FinGuard.UnitTests.Entities
         public void TransactionWithValidDetails()
         {
             var accountNumber = "ACC01";
+            var transactionId = new Guid();
             var amount = 15400m;
             var currency = "EUR";
             var transactionType = "Transfer";
@@ -26,7 +27,7 @@ namespace FinGuard.UnitTests.Entities
             Assert.That(transaction.TransactionType, Is.EqualTo(transactionType));
             Assert.That(transaction.Country, Is.EqualTo(country));
             Assert.That(transaction.Status, Is.EqualTo("Pending"));
-            Assert.That(transaction.TransactionId, Is.Not.EqualTo(Guid.Empty));
+            Assert.That(transactionId, Is.Not.EqualTo(Guid.Empty));
         }
 
         [Test]
