@@ -12,7 +12,7 @@ namespace FinGuard.UnitTests.Entities
         [Test]
         public void TransactionWithValidDetails()
         {
-            var accountNumber = "AC1010001";
+            var accountNumber = "AC101001";
             var amount = 15400m;
             var currency = "EUR";
             var transactionType = "Transfer";
