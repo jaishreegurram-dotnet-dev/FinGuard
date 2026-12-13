@@ -39,7 +39,7 @@ namespace FinGuard.Core.Entities
             if (String.IsNullOrEmpty(country))
                 throw new ArgumentNullException("Country is required");
 
-            TransactionId = new Guid();
+            TransactionId = Guid.NewGuid();
             AccountNumber = accNumber;
             Amount = amount;
             Currency = currency;
