@@ -1,0 +1,15 @@
+C:\Users\gjais\FinGuard\FinGuard\FinGuard.Application\bin\Debug\net10.0\FinGuard.Application.deps.json
+C:\Users\gjais\FinGuard\FinGuard\FinGuard.Application\bin\Debug\net10.0\FinGuard.Application.dll
+C:\Users\gjais\FinGuard\FinGuard\FinGuard.Application\bin\Debug\net10.0\FinGuard.Application.pdb
+C:\Users\gjais\FinGuard\FinGuard\FinGuard.Application\bin\Debug\net10.0\FinGuard.Core.dll
+C:\Users\gjais\FinGuard\FinGuard\FinGuard.Application\bin\Debug\net10.0\FinGuard.Core.pdb
+C:\Users\gjais\FinGuard\FinGuard\FinGuard.Application\obj\Debug\net10.0\FinGuard.Application.csproj.AssemblyReference.cache
+C:\Users\gjais\FinGuard\FinGuard\FinGuard.Application\obj\Debug\net10.0\FinGuard.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\gjais\FinGuard\FinGuard\FinGuard.Application\obj\Debug\net10.0\FinGuard.Application.AssemblyInfoInputs.cache
+C:\Users\gjais\FinGuard\FinGuard\FinGuard.Application\obj\Debug\net10.0\FinGuard.Application.AssemblyInfo.cs
+C:\Users\gjais\FinGuard\FinGuard\FinGuard.Application\obj\Debug\net10.0\FinGuard.Application.csproj.CoreCompileInputs.cache
+C:\Users\gjais\FinGuard\FinGuard\FinGuard.Application\obj\Debug\net10.0\FinGuard.7EBC02B1.Up2Date
+C:\Users\gjais\FinGuard\FinGuard\FinGuard.Application\obj\Debug\net10.0\FinGuard.Application.dll
+C:\Users\gjais\FinGuard\FinGuard\FinGuard.Application\obj\Debug\net10.0\refint\FinGuard.Application.dll
+C:\Users\gjais\FinGuard\FinGuard\FinGuard.Application\obj\Debug\net10.0\FinGuard.Application.pdb
+C:\Users\gjais\FinGuard\FinGuard\FinGuard.Application\obj\Debug\net10.0\ref\FinGuard.Application.dll

@@ -1,0 +1,17 @@
+C:\Users\gjais\FinGuard\FinGuard\FinGuard.Infra\bin\Debug\net10.0\FinGuard.Infra.deps.json
+C:\Users\gjais\FinGuard\FinGuard\FinGuard.Infra\bin\Debug\net10.0\FinGuard.Infra.dll
+C:\Users\gjais\FinGuard\FinGuard\FinGuard.Infra\bin\Debug\net10.0\FinGuard.Infra.pdb
+C:\Users\gjais\FinGuard\FinGuard\FinGuard.Infra\bin\Debug\net10.0\FinGuard.Application.dll
+C:\Users\gjais\FinGuard\FinGuard\FinGuard.Infra\bin\Debug\net10.0\FinGuard.Core.dll
+C:\Users\gjais\FinGuard\FinGuard\FinGuard.Infra\bin\Debug\net10.0\FinGuard.Application.pdb
+C:\Users\gjais\FinGuard\FinGuard\FinGuard.Infra\bin\Debug\net10.0\FinGuard.Core.pdb
+C:\Users\gjais\FinGuard\FinGuard\FinGuard.Infra\obj\Debug\net10.0\FinGuard.Infra.csproj.AssemblyReference.cache
+C:\Users\gjais\FinGuard\FinGuard\FinGuard.Infra\obj\Debug\net10.0\FinGuard.Infra.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\gjais\FinGuard\FinGuard\FinGuard.Infra\obj\Debug\net10.0\FinGuard.Infra.AssemblyInfoInputs.cache
+C:\Users\gjais\FinGuard\FinGuard\FinGuard.Infra\obj\Debug\net10.0\FinGuard.Infra.AssemblyInfo.cs
+C:\Users\gjais\FinGuard\FinGuard\FinGuard.Infra\obj\Debug\net10.0\FinGuard.Infra.csproj.CoreCompileInputs.cache
+C:\Users\gjais\FinGuard\FinGuard\FinGuard.Infra\obj\Debug\net10.0\FinGuard.3709E138.Up2Date
+C:\Users\gjais\FinGuard\FinGuard\FinGuard.Infra\obj\Debug\net10.0\FinGuard.Infra.dll
+C:\Users\gjais\FinGuard\FinGuard\FinGuard.Infra\obj\Debug\net10.0\refint\FinGuard.Infra.dll
+C:\Users\gjais\FinGuard\FinGuard\FinGuard.Infra\obj\Debug\net10.0\FinGuard.Infra.pdb
+C:\Users\gjais\FinGuard\FinGuard\FinGuard.Infra\obj\Debug\net10.0\ref\FinGuard.Infra.dll

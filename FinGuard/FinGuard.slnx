@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/FinGuard.API/">
+    <Project Path="FinGuard.API/FinGuard.API.csproj" />
+  </Folder>
+  <Folder Name="/src/FinGuard.Application/">
+    <Project Path="FinGuard.Application/FinGuard.Application.csproj" />
+  </Folder>
+  <Folder Name="/src/FinGuard.Core/">
+    <Project Path="FinGuard.Core/FinGuard.Core.csproj" />
+  </Folder>
+  <Folder Name="/src/FinGuard.Infra/">
+    <Project Path="FinGuard.Infra/FinGuard.Infra.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/FinGuard.UnitTests/">
+    <Project Path="FinGuard.UnitTests/FinGuard.UnitTests.csproj" />
+  </Folder>
+</Solution>
