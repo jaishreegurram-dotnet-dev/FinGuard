@@ -27,7 +27,7 @@ namespace FinGuard.Application.Services
                 reasons.Add("Transaction Amount exceeds EUR 5,000");
             }
 
-            if(string.Equals(transaction.TransactionType, "International Transfrer"))
+            if (string.Equals(transaction.TransactionType, "International Transfer", StringComparison.OrdinalIgnoreCase))
             {
                 score += 30;
                 reasons.Add("Transfer type is International Transfer");
