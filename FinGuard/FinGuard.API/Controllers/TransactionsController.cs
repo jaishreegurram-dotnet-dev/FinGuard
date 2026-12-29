@@ -96,5 +96,32 @@ namespace FinGuard.API.Controllers
 
             return Ok(transaction);
         }
+
+
+        [HttpGet("{id:guid}/risk")]
+        public async Task<IActionResult> GetRiskAssessment(Guid id)
+        {
+            var assessment = await _context.RiskAssessments
+                .FirstOrDefaultAsync(r => r.TransactionID == id);
+
+            if (assessment == null)
+            {
+                return NotFound(new
+                {
+                    message = "Risk assessment not found for this transaction"
+                });
+            }
+
+            return Ok(new
+            {
+                TransactionID = assessment.TransactionID,
+                RiskScore = assessment.RiskScore,
+                RiskLevel = assessment.RiskLevel,
+                RiskReasons = JsonSerializer.Deserialize<List<string>>(
+                    assessment.RiskReasons) ?? new List<string>(),
+                AssessedAt = assessment.AssessedAt
+            });
+        }
+
     }
 }
