@@ -8,6 +8,9 @@ using NUnit.Framework;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using FluentValidation;
+using FinGuard.API.Models;
+using FinGuard.API.Validators;
 
 namespace FinGuard.UnitTests.Controllers
 {
@@ -60,9 +63,11 @@ namespace FinGuard.UnitTests.Controllers
             _context.RiskAssessments.Add(assessment);
             await _context.SaveChangesAsync();
 
+            var validator = new CreateTransactionRequestValidator();
             var controller = new TransactionsController(
                 _context,
-                new FinGuard.Application.Services.TransactionRiskScoringService());
+                new FinGuard.Application.Services.TransactionRiskScoringService(),
+                validator);
 
             var result = await controller.GetRiskAssessment(transactionId);
 
@@ -73,9 +78,11 @@ namespace FinGuard.UnitTests.Controllers
         [Test]
         public async Task GetRiskAssessment_WhenAssessmentDoesNotExist_ReturnsNotFound()
         {
+            var validator = new CreateTransactionRequestValidator();
             var controller = new TransactionsController(
                 _context,
-                new FinGuard.Application.Services.TransactionRiskScoringService());
+                new FinGuard.Application.Services.TransactionRiskScoringService(),
+                validator);
 
             var result = await controller.GetRiskAssessment(Guid.NewGuid());
 

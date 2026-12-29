@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using FinGuard.Core.Models;
 using System.Text.Json;
+using FluentValidation;
 
 namespace FinGuard.API.Controllers
 {
@@ -17,12 +18,16 @@ namespace FinGuard.API.Controllers
         private readonly FinGuardDbContext _context;
         private readonly TransactionRiskScoringService _riskScoringService;
 
+        private readonly IValidator<CreateTransactionRequest> _validator;
+
         public TransactionsController(
             FinGuardDbContext context,
-            TransactionRiskScoringService riskScoringService)
+            TransactionRiskScoringService riskScoringService,
+            IValidator<CreateTransactionRequest> validator)
         {
             _context = context;
             _riskScoringService = riskScoringService;
+            _validator = validator;
         }
 
         [HttpGet("health")]
@@ -35,6 +40,16 @@ namespace FinGuard.API.Controllers
         public async Task<IActionResult> CreateTransaction(
             [FromBody] CreateTransactionRequest request)
         {
+            var validationResult = await _validator.ValidateAsync(request);
+
+            if(!validationResult.IsValid)
+            {
+                return BadRequest(new
+                {
+                    Errors = validationResult.Errors.Select(e => e.ErrorMessage)
+                });
+            }
+
             try
             {
                 var transaction = new Transaction(

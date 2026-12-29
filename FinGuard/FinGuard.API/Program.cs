@@ -3,6 +3,8 @@ using Scalar.AspNetCore;
 using FinGuard.Infra.Persistence;
 using Microsoft.EntityFrameworkCore;
 using FinGuard.Application.Services;
+using FluentValidation;
+using FinGuard.API.Validators;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,6 +17,10 @@ builder.Services.AddDbContext<FinGuardDbContext>(options =>
         builder.Configuration.GetConnectionString("FinGuardConnection")));
 
 builder.Services.AddOpenApi();
+
+builder.Services.AddScoped<TransactionRiskScoringService>();
+
+builder.Services.AddValidatorsFromAssemblyContaining<CreateTransactionRequestValidator>();
 
 var app = builder.Build();
 
