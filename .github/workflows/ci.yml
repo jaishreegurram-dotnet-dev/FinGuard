@@ -3,9 +3,12 @@ name: FinGuard Build and Test
 
 on:
   push:
-    branches: [ "main" ]
+    branches:
+      - main
+      - codespace-super-duper-lamp-vwq7wxww56rhxjpx
   pull_request:
-    branches: [ "main" ]
+    branches:
+      - main
 
 jobs:
   build-and-test:

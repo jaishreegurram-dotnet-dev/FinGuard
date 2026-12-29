@@ -41,18 +41,37 @@ namespace FinGuard.UnitTests.Services
         }
 
         [Test]
-        public void Assess_HighValueInternationalTransfer_ShouldReturnHighRisk()
-        {
-            var transaction = new Transaction("AC003", 20000m, "EUR", "Transfer", "Germany");
+public void Assess_HighValueInternationalTransfer_ShouldReturnHighRisk()
+{
+    var transaction = new Transaction(
+        "ACC003",
+        20000m,
+        "EUR",
+        "International Transfer",
+        "Germany");
 
-            var result = _service.Assess(transaction);
+    var result = _service.Assess(transaction);
 
-            Assert.That(result.RiskScore, Is.EqualTo(40));
-            Assert.That(result.RiskLevel, Is.EqualTo(RiskLevel.Medium));
-            Assert.That(result.RiskReasons.Count, Is.EqualTo(1));
-            Assert.That(result.RiskReasons.Count, Is.EqualTo(1));
+    Assert.That(result.RiskScore, Is.EqualTo(70));
+    Assert.That(result.RiskLevel, Is.EqualTo(RiskLevel.High));
+    Assert.That(result.RiskReasons.Count, Is.EqualTo(2));
+}
 
-        }
+[Test]
+public void Assess_LowValueInternationalTransfer_ShouldReturnLowRisk()
+{
+    var transaction = new Transaction(
+        "ACC004",
+        1000m,
+        "EUR",
+        "International Transfer",
+        "Germany");
+
+    var result = _service.Assess(transaction);
+
+    Assert.That(result.RiskScore, Is.EqualTo(30));
+    Assert.That(result.RiskLevel, Is.EqualTo(RiskLevel.Low));
+}
 
     }
 }
