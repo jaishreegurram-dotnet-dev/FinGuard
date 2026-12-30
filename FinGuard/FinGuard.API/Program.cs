@@ -32,7 +32,7 @@ if (app.Environment.IsDevelopment())
     {
         options.Servers = new List<ScalarServer>
         {
-            new ScalarServer("https://super-duper-lamp-vwq7wxww56rhxjpx-5211.app.github.dev")
+            new ScalarServer("http://localhost:5211")
         };
     });
 }

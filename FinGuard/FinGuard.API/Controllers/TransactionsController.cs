@@ -19,15 +19,18 @@ namespace FinGuard.API.Controllers
         private readonly TransactionRiskScoringService _riskScoringService;
 
         private readonly IValidator<CreateTransactionRequest> _validator;
+        private readonly ILogger<TransactionsController> _logger;
 
         public TransactionsController(
             FinGuardDbContext context,
             TransactionRiskScoringService riskScoringService,
-            IValidator<CreateTransactionRequest> validator)
+            IValidator<CreateTransactionRequest> validator,
+            ILogger<TransactionsController> logger)
         {
             _context = context;
             _riskScoringService = riskScoringService;
             _validator = validator;
+            _logger = logger;
         }
 
         [HttpGet("health")]
@@ -44,9 +47,11 @@ namespace FinGuard.API.Controllers
 
             if(!validationResult.IsValid)
             {
+                _logger.LogWarning("Validation failed for CreateTransactionRequest: {Errors}", 
+                    string.Join(", ", validationResult.Errors.Select(e => e.PropertyName + ": " + e.ErrorMessage)));
                 return BadRequest(new
                 {
-                    Errors = validationResult.Errors.Select(e => e.ErrorMessage)
+                    Errors = validationResult.Errors.Select(e => e.PropertyName + ": " +  e.ErrorMessage)
                 });
             }
 
@@ -74,9 +79,20 @@ namespace FinGuard.API.Controllers
                 };
 
                 _context.Transactions.Add(transaction);
+                //Logger
+                _logger.LogInformation("Transaction created successfully.");
+                _logger.LogInformation("Account Number: {AccountNumber}",
+                    transaction.AccountNumber);
+
                 _context.RiskAssessments.Add(riskAssessmentRecord);
 
                 await _context.SaveChangesAsync();
+
+                _logger.LogInformation("Transaction saved successfully with ID: {TransactionId}, Account Number: {AccountNumber}, Risk Assessment Level: {RiskLevel}",
+                    transaction.TransactionId, transaction.AccountNumber, riskAssessment.RiskLevel);
+
+                _logger.LogInformation("Risk assessment saved successfully for Transaction ID: {TransactionId}",
+                    transaction.TransactionId);
 
                 // Return transaction and risk assessment
                 return CreatedAtAction(
@@ -91,6 +107,7 @@ namespace FinGuard.API.Controllers
             }
             catch (ArgumentException ex)
             {
+                _logger.LogError("Error occurred while creating transaction: {ErrorMessage}", ex.Message);
                 return BadRequest(new { message = ex.Message });
             }
         }

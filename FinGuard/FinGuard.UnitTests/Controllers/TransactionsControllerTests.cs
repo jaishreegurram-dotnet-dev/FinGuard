@@ -11,6 +11,7 @@ using System.Threading.Tasks;
 using FluentValidation;
 using FinGuard.API.Models;
 using FinGuard.API.Validators;
+using Microsoft.Extensions.Logging.Abstractions;
 
 namespace FinGuard.UnitTests.Controllers
 {
@@ -18,6 +19,7 @@ namespace FinGuard.UnitTests.Controllers
     public class TransactionsControllerTests
     {
         private FinGuardDbContext _context = null!;
+        private NullLogger<TransactionsController> _logger = null!;
 
         [SetUp]
         public void Setup()
@@ -27,6 +29,8 @@ namespace FinGuard.UnitTests.Controllers
                 .Options;
 
             _context = new FinGuardDbContext(options);
+
+            _logger = NullLogger<TransactionsController>.Instance;
         }
 
         [TearDown]
@@ -67,7 +71,8 @@ namespace FinGuard.UnitTests.Controllers
             var controller = new TransactionsController(
                 _context,
                 new FinGuard.Application.Services.TransactionRiskScoringService(),
-                validator);
+                validator,
+                _logger);
 
             var result = await controller.GetRiskAssessment(transactionId);
 
@@ -82,7 +87,8 @@ namespace FinGuard.UnitTests.Controllers
             var controller = new TransactionsController(
                 _context,
                 new FinGuard.Application.Services.TransactionRiskScoringService(),
-                validator);
+                validator,
+                _logger);
 
             var result = await controller.GetRiskAssessment(Guid.NewGuid());
 
