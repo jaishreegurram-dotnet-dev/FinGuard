@@ -24,6 +24,8 @@ builder.Services.AddValidatorsFromAssemblyContaining<CreateTransactionRequestVal
 
 var app = builder.Build();
 
+app.UseExceptionHandler("/error");
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
